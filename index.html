@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy - Account Sign-In Helper</title>
+  <link rel="icon" href="icon_32.png">
+  <link rel="stylesheet" href="privacy.css">
+</head>
+<body>
+  <main>
+    <h1>Account Sign-In Helper</h1>
+    <p class="subtitle">Privacy policy - effective December 28, 2026</p>
+    <p>Publisher: Vibhas Singh. Contact: <a href="mailto:vibhas.game.dev@gmail.com">vibhas.game.dev@gmail.com</a>.</p>
+    <h2>Purpose</h2>
+    <p>This extension helps select the email account you choose on supported Microsoft sign-in pages. It adds account hints to eligible sign-in requests and selects a uniquely matching account tile. It does not provide authentication, remove Windows accounts, or bypass passwords, MFA, or organization policies.</p>
+    <h2>Information handled</h2>
+    <ul>
+      <li><strong>Your chosen email and preferences:</strong> the email you enter or select, optional custom email, silent-sign-in preference, and account-suggestion setting are saved in this browser's extension storage. A shortened email appears on the toolbar badge; the full selected email appears in its hover text.</li>
+      <li><strong>Optional suggestions:</strong> only after you enable "Suggest accounts from this browser" and grant Chrome's optional cookie/profile permissions, the extension reads the browser profile email and supported Microsoft sign-in cookies to extract email suggestions. Cookie values may contain session-related information; raw cookie values are processed temporarily in memory, not saved in extension storage or sent to the publisher. Extracted email suggestions are stored locally.</li>
+      <li><strong>Sign-in page content:</strong> on supported Microsoft login pages, the extension compares your chosen email with visible account tiles. It does not collect the page contents for the publisher.</li>
+      <li><strong>Operational status:</strong> a local error message helps explain whether your preferences could be applied. Runtime diagnostics redact email addresses and web URLs. There are no analytics, advertising, or tracking SDKs.</li>
+    </ul>
+    <h2>Where information goes</h2>
+    <p>The extension does not operate a publisher backend or transmit account lists, raw cookies, or browser-profile information to the publisher, advertisers, or data brokers. It does not sell personal data.</p>
+    <p><strong>Your selected email is added to supported Microsoft sign-in requests as a login hint.</strong> It can therefore appear in the sign-in URL and be received by Microsoft's sign-in service. The extension also clicks a matching tile on those pages. Microsoft and the application you sign into handle their authentication flow under their own policies. Normal browser and provider behavior, including URL history or provider logs, is outside the extension's local data controls.</p>
+    <p>If you voluntarily contact support, your email provider and the publisher receive the message and any information you include. Please do not send passwords, raw cookies, tokens, or complete sign-in URLs.</p>
+    <h2>Supported sites and permissions</h2>
+    <p>Access is limited to login.microsoftonline.com, login.microsoftonline.de, login.microsoftonline.us, login.partner.microsoftonline.cn, and login.live.com. Microsoft account hints cover eligible OAuth, SAML, and WS-Federation sign-in requests; matching account-tile selection runs only on the four microsoftonline hosts.</p>
+    <ul>
+      <li><strong>Storage:</strong> save your settings and optional email suggestions in this browser, not Chrome sync storage.</li>
+      <li><strong>Optional identity and profile email:</strong> read the browser profile email for account suggestions only after you enable the feature and grant Chrome's permission request. The extension does not request OAuth access tokens through the identity API.</li>
+      <li><strong>Optional cookies:</strong> read account-suggestion cookies on supported sign-in hosts after opt-in and Chrome permission approval. The extension does not set or delete Microsoft cookies.</li>
+      <li><strong>Host access and declarative request rules:</strong> add your chosen account hint to eligible sign-in requests, and inspect matching account tiles on supported sign-in pages.</li>
+    </ul>
+    <h2>Choice, retention, and deletion</h2>
+    <p>New installations start with account selection off and account suggestions disabled. Enabling suggestions does not automatically select an account. Turning suggestions off deletes the saved suggestions, including browser-profile suggestions, and removes the optional cookie/profile permissions, but keeps an email you explicitly chose and your custom-email preference. You can also revoke optional permissions through Chrome.</p>
+    <p>Open the extension, expand "More options", and choose <strong>"Clear saved account data"</strong> to remove the selected email, custom email, suggestions, and sign-in preferences, revoke the optional cookie/profile permissions, and turn both automation and suggestions off. Local extension storage is restricted to trusted extension contexts; the sign-in-page script receives only the chosen email through a validated message. Uninstalling also removes the extension's local storage under normal Chrome behavior. These controls do not sign you out, delete Microsoft's cookies, or remove information already held by Microsoft, browser history, or email services.</p>
+    <p>Local settings remain until you clear them, disable the relevant feature as described above, or uninstall. Chrome extension storage is not a dedicated encrypted password vault. Do not enter credentials other than the email address requested by the extension.</p>
+    <h2>Limited use and independence</h2>
+    <p>Data accessed through browser APIs is used only to provide the disclosed account-selection functionality. It is not used for advertising, credit decisions, unrelated profiling, or unrelated transfers. The publisher does not receive automatic telemetry about your sign-ins.</p>
+    <p>Account Sign-In Helper is an independent project. It is not affiliated with or endorsed by Microsoft or Google. Product names identify compatibility only.</p>
+    <h2>Changes and questions</h2>
+    <p>The policy's effective date will be updated when practices change. Questions and deletion requests for information you voluntarily sent to support can be directed to <a href="mailto:vibhas.game.dev@gmail.com">vibhas.game.dev@gmail.com</a>. The publisher cannot remotely access or delete your browser's local extension storage.</p>
+  </main>
+</body>
+</html>
