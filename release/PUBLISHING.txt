@@ -1,0 +1,96 @@
+ACCOUNT SIGN-IN HELPER 1.0.0 - RELEASE HANDOFF
+
+STATUS: TECHNICAL REVIEW PACKAGE ONLY. NOT CLEARED FOR PUBLIC REDISTRIBUTION.
+
+RELEASE REQUIREMENTS AND REMAINING BLOCKERS
+1. Licensing: original-source redistribution rights are unknown.
+   Complete LICENSING-REVIEW.txt, retain evidence, add LICENSE.txt and any required
+   notices, and update release-settings.json only after rights are verified.
+   Intended MIT licensing does not grant rights to third-party material.
+2. Public privacy policy: COMPLETED and verified without authentication:
+   https://vibhas-singh-hcl.github.io/account-sign-in-helper/
+   release-settings.json contains this URL; enter it in the store dashboard.
+   The packaged local page alone is not a public policy URL.
+3. Developer account: create/verify a Microsoft Edge Add-ons developer account
+   for the planned free Edge submission. Optional Chrome Web Store publication
+   requires Google's current registration fee. Enable required account security.
+   Do not share credentials or payment details.
+4. Publisher certification: verify the contact, disclosures, licensing, intended
+   geographic distribution, any applicable trader/business details, and review
+   whether public distribution is permitted by any employment/IP agreements.
+5. Clean-profile live authentication: complete the manual test below with accounts
+   you control. Automated fixtures are not a substitute for provider acceptance.
+
+BUILDING
+Run from PowerShell:
+  .\release\build-package.ps1 -ReviewOnly
+
+This makes release\output\account-sign-in-helper-1.0.0-REVIEW-ONLY.zip.
+It is for private testing only and must not be uploaded/publicly distributed.
+
+After every blocker is cleared:
+  .\release\build-package.ps1
+
+The public build refuses to run unless sourceRightsVerified is true, source
+evidence is recorded, LICENSE.txt exists, and an HTTPS policy URL is supplied.
+These checks do not replace legal review or independently validate your evidence.
+Any required third-party notices must be included as THIRD-PARTY-NOTICES.txt.
+The build requires the existing node command for syntax checks; no npm packages.
+
+PACKAGE CONTENTS
+Only manifest-referenced/runtime files, the privacy page/styles, locale messages,
+PNG icons, and applicable final license/notices are included.
+Source drawing scripts, draft release text, screenshots, settings, and output
+ZIPs are excluded from the runtime ZIP. The contact is intentionally public.
+
+CLEAN-PROFILE TEST (DO NOT USE A SHARED PERSONAL/WORK PROFILE)
+- Extract the review ZIP to a new folder; load it unpacked in clean Chrome and
+  Edge profiles. Their manifest pages must accept Manifest V3 and version 1.0.0.
+- No automatic account choice or account discovery until configured/consented.
+- Cookie/profile access is optional and requested through Chrome on opt-in.
+- Verify denied/revoked permissions do not enable account discovery.
+- Custom email drafts change the active account only after Use email is selected.
+- Test custom email, OFF, optional suggestions, revocation, and Clear saved data.
+- Verify matching tile selection and non-matching/ambiguous tile non-selection.
+- Storage access must be TRUSTED_CONTEXTS; page scripts receive only the chosen
+  email through sender-validated extension messages, not the saved account list.
+- Test SAML and OAuth using applications/accounts you are authorized to access.
+- Verify password/MFA steps remain provider-controlled and there is no loop.
+- Check service-worker Errors, popup behavior, privacy link, and Support link.
+- Check that no publisher-directed network requests or raw-cookie logs appear.
+- Do not use the store listing to promise guaranteed silent SSO.
+
+STORE ASSETS AND DETAILS
+- Use icons\icon_128.png as the store icon.
+- Use the prepared 1280x800 screenshots under release\assets.
+  Screenshots use illustrative example.com accounts, not real user information.
+- The 440x280 promotional tile, if generated, is optional.
+- Copy and review STORE-LISTING.txt; choose Public visibility and Free pricing.
+- Enter the actual hosted HTTPS privacy policy URL.
+- Use the public support email and/or Chrome's built-in Support hub.
+  A mailto address is not a substitute for an HTTPS Support URL field.
+- Do not use Microsoft/Google logos or claim official affiliation.
+- Upload only the public ZIP after rights and hosting are cleared.
+- Submit for review; acceptance is decided by the selected store, not this tooling.
+
+PRIVACY POLICY HOSTING
+The approved public repository is:
+https://github.com/vibhas-singh-hcl/account-sign-in-helper
+GitHub Pages deploys main / (root), serving index.html, privacy.css, and icon_32.png.
+The publisher subsequently authorized publishing the rewritten extension source
+and build documentation. Release ZIPs, local credentials, and generated store
+illustrations are excluded. Source publication does not clear the release gate.
+For policy updates, copy privacy.html to index.html, change its stylesheet link
+to privacy.css and icon link to icon_32.png, and copy the matching stylesheet
+and icon. Commit/push the three policy files, then verify the public HTTPS page.
+The local build script does not upload files or manage GitHub Pages.
+The policy intentionally explains that chosen emails are sent to Microsoft as
+login_hint parameters; it must not be replaced with a blanket "no data leaves
+your device" claim.
+
+OFFICIAL REFERENCES CHECKED DURING PREPARATION
+https://developer.chrome.com/docs/webstore/publish/
+https://developer.chrome.com/docs/webstore/cws-dashboard-listing
+https://developer.chrome.com/docs/webstore/cws-dashboard-privacy
+https://developer.chrome.com/docs/webstore/program-policies/policies
+https://developer.chrome.com/docs/extensions/reference/manifest/manifest-version

@@ -1,0 +1,110 @@
+ACCOUNT SIGN-IN HELPER - CHROME WEB STORE DRAFT
+Do not submit until LICENSING-REVIEW.txt and PUBLISHING.txt blockers are resolved.
+
+Name: Account Sign-In Helper
+Version: 1.0.0
+Publisher: Vibhas Singh
+Support email: vibhas.game.dev@gmail.com
+Price: Free
+Language: English
+Category: Choose the current productivity/tools category in the dashboard.
+
+Short summary:
+Choose a preferred account for Microsoft sign-in, with matching account-tile selection and optional local account suggestions.
+
+Detailed description:
+Account Sign-In Helper helps you use the account you choose on supported
+Microsoft sign-in pages.
+
+Choose a preferred email, and the extension adds an account hint to eligible
+sign-in requests and selects a uniquely matching visible account tile.
+
+Features:
+- A simple account dropdown; custom emails are applied with the Use email button.
+- Optional account suggestions from your browser profile and supported
+  Microsoft sign-in cookies, enabled only when you opt in under More options and
+  approve Chrome's optional cookie/profile permissions.
+- An optional silent-sign-in preference for eligible OAuth requests.
+- Local settings, a clear-data control, and automatic light/dark appearance.
+
+Privacy:
+Suggestions and preferences are stored in this browser. The extension does not
+send account lists or raw cookies to the publisher or use advertising/analytics.
+Your selected email is sent to supported Microsoft sign-in endpoints as an
+account hint and can appear in the sign-in URL. See the privacy policy for
+cookie access, retention, deletion, and data-flow details.
+
+Compatibility:
+Supports login.microsoftonline.com, login.microsoftonline.de,
+login.microsoftonline.us, login.partner.microsoftonline.cn, and login.live.com.
+Matching account-tile selection runs on the microsoftonline hosts.
+Not every application honors hints or allows silent sign-in. Account selection,
+passwords, MFA, or organization policies can still require interaction.
+The extension does not remove Windows-connected accounts or provide SSO itself.
+
+Independent project. Not affiliated with or endorsed by Microsoft or Google.
+Product names describe compatibility only.
+
+SINGLE PURPOSE
+Help the user select their preferred email account on supported Microsoft
+sign-in pages, using account hints, matching tiles, and optional local suggestions.
+
+PERMISSION JUSTIFICATIONS
+storage:
+Save the selected/custom email, optional suggestions, consent setting, sign-in
+preferences, local initialization state, version, and generic rule-error status.
+No Chrome sync storage is used.
+
+identity and identity.email (optional):
+After the user enables account suggestions, read the browser profile email as
+an account suggestion. No identity API OAuth access token is requested.
+
+cookies (optional):
+After the user enables account suggestions, extract email suggestions from
+CCState and JSH account-discovery cookies on permitted Microsoft sign-in hosts.
+No cookies are set/deleted. Raw values are not persisted or sent to the publisher.
+
+declarativeNetRequestWithHostAccess:
+Add account/domain hints and optional silent preference to eligible top-level
+GET sign-in requests on permitted Microsoft login hosts. Preserve request
+bodies by not redirecting POST requests; avoid redirect loops with guard rules.
+
+Host permissions:
+The five listed login hosts are needed to handle supported Microsoft account
+sign-in requests and optional account-suggestion cookies. Content scripts match
+only the four microsoftonline hosts to select a uniquely matching account tile.
+No wildcard access to unrelated websites is requested.
+
+REMOTE CODE
+No remote code is used. Scripts and styles are packaged. No eval, external script
+library, remote font, analytics SDK, advertisement, or publisher backend is used.
+
+DATA-USAGE DISCLOSURES - REVIEW AGAINST THE CURRENT DASHBOARD
+- Disclose personally identifiable information: account email addresses,
+  optional browser-profile email, and local account suggestions.
+- Explain cookie processing and temporary access to potentially session-related
+  cookie values. Do not claim that authentication information is never accessed
+  merely because raw cookies are not retained. Select any authentication-data
+  category that the current dashboard requires for this cookie access.
+- Explain sign-in-page interaction and the selected email transmitted to Microsoft.
+- No payment, health, precise location, unrelated browsing history, or advertising.
+- No sale of data, unrelated transfer, or use for credit/lending decisions.
+- Have the publisher review and personally certify the dashboard statements.
+  This document is not a pre-signed certification or a guarantee of acceptance.
+
+REVIEWER INSTRUCTIONS
+1. Install in a clean browser profile. Open the popup.
+2. Version should be 1.0.0; account selection should be Off; suggestions disabled.
+3. Choose Use another email, enter an address controlled by the reviewer, and
+   choose Use email. Draft emails do not silently change the active account.
+4. On a supported Microsoft sign-in page with exactly one matching tile, verify
+   that tile is selected. Hints may not eliminate provider-required interaction.
+5. More options contains optional suggestions and an explanation of the data read.
+6. Enable suggestions only in a test profile with reviewer-controlled accounts,
+   and approve Chrome's optional permission prompt.
+7. Disable suggestions; discovered emails disappear and optional permissions
+   are removed, while a chosen email remains.
+8. Clear saved account data; automation/suggestions turn off and emails are cleared.
+9. Privacy policy opens locally; Support opens the user's email application.
+No customer credentials, passwords, real employee test data, or session tokens
+are included in the submission. Use accounts controlled by the reviewer.

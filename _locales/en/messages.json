@@ -1,0 +1,8 @@
+{
+   "extDesc": {
+      "message": "Choose your Microsoft sign-in account. Optional local account suggestions. Password and MFA requirements still apply."
+   },
+   "extName": {
+      "message": "Account Sign-In Helper"
+   }
+}

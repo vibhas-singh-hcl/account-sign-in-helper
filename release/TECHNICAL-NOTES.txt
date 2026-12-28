@@ -1,0 +1,76 @@
+ACCOUNT SIGN-IN HELPER 1.0.0 - IMPLEMENTATION
+
+Runtime: native Chrome Manifest V3, Chrome 116 or later.
+No npm dependencies, transpilation, remote scripts, analytics, or fonts.
+
+background.mjs
+  Owns preference changes, rule updates, discovery, deletion, and action status.
+  Serializes work to avoid overlapping rule/storage changes.
+  Accepts privileged messages only from this extension's popup URL.
+  Matching sign-in pages may request only the chosen email, from their top frame.
+
+core\preferences.mjs
+  Preference schema, input validation, optional-permission definitions, and
+  migration from the earlier local key/value storage format.
+  New installs are OFF. A chosen/custom email is preserved during migration;
+  unconsented discovered accounts are not carried forward.
+
+core\rules.mjs
+  Explicit, HTTPS-only Microsoft OAuth, Live OAuth, SAML, and WS-Federation
+  endpoint rules. Only GET main-frame requests are redirected.
+  Existing login_hint or OAuth sid parameters take precedence.
+  Legacy dynamic rule IDs are removed when the new rules are applied.
+
+core\discovery.mjs
+  Runs only after opt-in and Chrome optional-permission approval.
+  Extracts account emails from the profile and supported cookie formats.
+  Raw cookies are not retained, logged, or transmitted to the publisher.
+  Cookie formats are not a public Microsoft contract; unknown formats are
+  skipped with a generic local warning. Manual email selection remains available.
+
+account-picker.js
+  Standalone isolated-world content script with no storage access.
+  Requests only the selected email from the worker. Selects exactly one visible,
+  enabled matching account tile, at most once per document. Does nothing for
+  ambiguous, hidden, disabled, or non-matching tiles.
+  Coalesces DOM changes per animation frame and refreshes the selected email
+  when the page regains focus or becomes visible.
+
+popup.mjs / popup.html / css\popup.css
+  One primary dropdown. A custom draft changes the selected account only after
+  Use email or Enter. Optional controls and disclosures are under More options.
+  Chrome optional permissions are requested directly from the checkbox gesture.
+  Saves complete only after the worker applies the requested changes.
+  A visible state label mirrors the configured icon status, with operation
+  messages below. Optional permission denial does not pretend the core account
+  preference is disabled or that the user is signed out.
+
+ICON STATUS
+  OFF / gray: choose a preferred account to enable account selection.
+  Short email / teal: the first two characters before @, then @ and the first
+  two domain characters (alex123@example.com becomes al@ex), at most five characters.
+  Chrome may truncate wide characters. Hover for the full selected email and
+  status. This is configuration, not confirmation that the user is signed in.
+  Different emails may share the same shortened text.
+  ! / red: an operation needs attention; hover for the status message and open
+  the popup for the explanation. Error and OFF tooltips do not include an email.
+
+PRIVACY
+  storage.local access is restricted to TRUSTED_CONTEXTS.
+  Cookie/profile permissions are optional and removed on suggestion opt-out
+  or Clear saved account data. Disabling suggestions preserves a chosen email.
+  The selected email is intentionally sent to Microsoft as login_hint.
+  Clear data does not delete Microsoft cookies or sign the user out.
+
+BUILD AND RELEASE
+  release\build-package.ps1 checks syntax, resources, description length, ZIP
+  structure, and a runtime-file allowlist. It does not publish to any service.
+  Public builds are blocked until licensing evidence, an approved license file,
+  and a publicly hosted HTTPS policy URL are provided.
+  Review-only ZIPs retain the licensing warning and known earlier-project notice.
+
+VERIFICATION LIMIT
+  Automated worker/API fixtures and real-browser UI/DOM fixtures do not certify
+  Chrome Web Store approval, legal clearance, or real Microsoft tenant behavior.
+  Complete the clean-profile native-permission and live sign-in tests described
+  in PUBLISHING.txt before submission.
